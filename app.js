@@ -205,7 +205,7 @@
 
     try {
       if (navigator.sendBeacon) {
-        const blob = new Blob([body], { type: "application/json" });
+        const blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
         const sent = navigator.sendBeacon(appConfig.submissionEndpoint, blob);
         if (sent) {
           return { ok: true, method: "beacon" };
@@ -218,10 +218,10 @@
     try {
       await fetch(appConfig.submissionEndpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
         body,
         keepalive: true,
-        mode: "cors"
+        mode: "no-cors"
       });
       return { ok: true, method: "fetch" };
     } catch (error) {
