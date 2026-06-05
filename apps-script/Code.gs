@@ -125,7 +125,7 @@ function buildRow_(payload) {
   const writingWordCount = Number(payload.writingWordCount || 0);
 
   return [
-    payload.submittedAt || "",
+    formatSubmittedAt_(payload.submittedAt),
     payload.status || "",
     String(payload.studentName || "").trim(),
     payload.level || "",
@@ -160,6 +160,19 @@ function normalizeNumber_(value) {
 
 function safeJson_(value) {
   return value ? JSON.stringify(value) : "";
+}
+
+function formatSubmittedAt_(value) {
+  if (!value) {
+    return "";
+  }
+
+  const date = new Date(value);
+  if (isNaN(date.getTime())) {
+    return String(value);
+  }
+
+  return Utilities.formatDate(date, "Europe/Istanbul", "dd/MM/yy - HH:mm");
 }
 
 function jsonResponse(data) {
