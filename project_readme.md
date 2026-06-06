@@ -425,3 +425,5 @@ Current meaning:
 - Exit attempts should not reveal marks to students.
 - Finish attempts should show full marked review.
 - The UI should feel refined, academic, and calm rather than utilitarian.
+- Do not advise changing `app-config.js` casually during live submission troubleshooting unless the change is well-understood and low-risk.
+- Prefer debugging and isolating Apps Script / deployment issues first before recommending frontend config edits that could break a working submission flow.
